@@ -85,3 +85,28 @@ class Solution:
         nums1[m:] = nums2[:n]
         nums1.sort()
         return nums1
+
+class Solution:
+    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
+
+        p = m + n - 1
+        i = m - 1
+        j = n - 1
+
+        while p>=0:
+            if j>=0 and nums1[i] >= nums2[j]:
+                nums1[p] = nums1[i]
+                p -= 1
+                i -= 1
+            elif j>=0 and nums2[j] >= nums1[i]:
+                nums1[p] = nums2[j]
+                p -= 1
+                j -= 1
+            elif j<0:
+                break
+            else:
+                nums1[p] = nums2[j]
+                p -= 1
+                j -= 1
+        return nums1
+
