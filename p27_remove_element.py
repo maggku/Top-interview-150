@@ -68,3 +68,21 @@ class Solution:
                 k += 1
 
         return k
+
+
+class Solution:
+    def removeElement(self, nums: list[int], val: int) -> int:
+        p = 0
+        i = len(nums) - 1
+        k = 0
+
+        while p <= i:
+            if nums[p] == val:
+                nums[p], nums[i] = nums[i], nums[p]
+                i -= 1
+            else:
+                p += 1
+                k += 1
+
+        return k
+
