@@ -93,12 +93,13 @@ class Solution:
         i = m - 1
         j = n - 1
 
+
         while p>=0:
-            if j>=0 and nums1[i] >= nums2[j]:
+            if j>=0 and i >= 0 and nums1[i] >= nums2[j]:
                 nums1[p] = nums1[i]
                 p -= 1
                 i -= 1
-            elif j>=0 and nums2[j] >= nums1[i]:
+            elif j>=0 and i >= 0 and nums2[j] >= nums1[i]:
                 nums1[p] = nums2[j]
                 p -= 1
                 j -= 1
