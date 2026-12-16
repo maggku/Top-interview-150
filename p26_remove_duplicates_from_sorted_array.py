@@ -118,20 +118,17 @@ class Solution:
 """
 
 class Solution:
-    def isPalindrome(self, s: str) -> bool:
+    def removeDuplicates(self, nums: List[int]) -> int:
+        s = set()
+        slow = 0
+        fast = 0
+        k = 0
 
-        left = 0
-        right = len(s) - 1
-
-        while left < right:
-            if not s[left].isalnum():
-                left += 1
-            elif not s[right].isalnum():
-                right -= 1
-            elif s[left].lower() != s[right].lower():
-                return False
-            else:
-                left += 1
-                right -= 1
-
-        return True
+        while fast <= len(nums) - 1:
+            if nums[fast] not in s:
+                s.add(nums[fast])
+                nums[slow] = nums[fast]
+                slow += 1
+                k += 1
+            fast += 1
+        return k
