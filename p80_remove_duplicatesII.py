@@ -46,3 +46,26 @@ Explanation: Your function should return k = 7, with the first seven elements of
 It does not matter what you leave beyond the returned k (hence they are underscores).
 
 """
+class Solution:#this is the wrong answear becaus it uses extra memory
+    def removeDuplicates(self, nums: List[int]) -> int:
+        d = {}
+        s = 0
+        f = 0
+        k = 0
+        while f < len(nums):
+            if nums[f] not in d:
+                d[nums[f]] = 1
+                nums[f], nums[s] = nums[s], nums[f]
+                s += 1
+                f += 1
+                k += 1
+            elif nums[f] in d and d[nums[f]] < 2:
+                d[nums[f]] += 1
+                nums[f], nums[s] = nums[s], nums[f]
+                s += 1
+                f += 1
+                k += 1
+            else:
+                f += 1
+        return k
+
